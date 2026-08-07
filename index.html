@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiverse Engine | Planet Inspector</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+</head>
+<body>
+
+    <!-- HUD Overlay -->
+    <div id="hud">
+        <h2>Multiverse Engine</h2>
+        <p id="location-text">Location: Solar System in Spiral Galaxy (Level 3)</p>
+        <p class="sub-text">Click a planet below or drag mouse freely</p>
+    </div>
+
+    <!-- Right Side Info Card -->
+    <div id="info-panel" class="hidden">
+        <h2 id="planet-name">Planet Name</h2>
+        <div class="info-row"><b>Diameter:</b> <span id="planet-size">-</span></div>
+        <div class="info-row"><b>Orbit Distance:</b> <span id="planet-orbit">-</span></div>
+        <p id="planet-desc">Planet details go here...</p>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <div id="planet-nav">
+        <button class="nav-btn" data-target="system">Overview</button>
+        <button class="nav-btn" data-target="sun">Sun</button>
+        <button class="nav-btn" data-target="mercury">Mercury</button>
+        <button class="nav-btn" data-target="venus">Venus</button>
+        <button class="nav-btn" data-target="earth">Earth</button>
+        <button class="nav-btn" data-target="mars">Mars</button>
+        <button class="nav-btn" data-target="jupiter">Jupiter</button>
+        <button class="nav-btn" data-target="saturn">Saturn</button>
+        <button class="nav-btn" data-target="system">Solar System</button>
+        <button class="nav-btn" data-target="moon">The Moon</button>
+        <button class="nav-btn" data-target="asteroids">Asteroid Belt</button>
+        <button class="nav-btn" data-target="milkyway">Milky Way View</button>
+        <button class="nav-btn" data-target="andromeda">Andromeda (M31)</button>
+        <button class="nav-btn" data-target="triangulum">Triangulum (M33)</button>
+        <button class="nav-btn" data-target="m87">Elliptical M87</button>
+        <button class="nav-btn" data-target="multiverse">Deep Space Multiverse View</button>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
