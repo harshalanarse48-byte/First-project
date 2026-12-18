@@ -1,57 +1,99 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multiverse Engine | Planet Inspector</title>
-    <link rel="stylesheet" href="style.css">
-    
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-        }
-      }
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050711">
+  <title>Multiverse Engine — Explore Beyond</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {"imports":{
+      "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }}
+  </script>
 </head>
 <body>
+  <div id="space-root" aria-label="Interactive 3D universe"></div>
+  <div class="vignette"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Multiverse Engine home">
+      <span class="brand-mark">✦</span><span>MULTIVERSE<span class="brand-light"> ENGINE</span></span>
+    </a>
+    <div class="top-center"><span class="live-dot"></span> LIVE SIMULATION <span class="top-divider">/</span> <span id="view-label">SOLAR SYSTEM</span></div>
+    <div class="top-actions">
+      <button class="icon-btn" id="help-btn" title="Controls">?</button>
+      <button class="icon-btn" id="fullscreen-btn" title="Fullscreen">⛶</button>
+    </div>
+  </header>
 
-    <!-- HUD Overlay -->
-    <div id="hud">
-        <h2>Multiverse Engine</h2>
-        <p id="location-text">Location: Solar System in Spiral Galaxy (Level 3)</p>
-        <p class="sub-text">Click a planet below or drag mouse freely</p>
+  <main>
+    <section class="intro">
+      <div class="eyebrow"><span></span> YOUR WINDOW TO THE COSMOS</div>
+      <h1>Explore beyond<br><em>the ordinary.</em></h1>
+      <p>Navigate planets, stellar systems and distant galaxies in an interactive 3D universe.</p>
+      <div class="intro-meta"><span class="tiny-star">✦</span> DRAG TO ORBIT <span>·</span> SCROLL TO ZOOM <span>·</span> SELECT TO DISCOVER</div>
+    </section>
+
+    <aside class="info-card" id="info-card">
+      <div class="card-topline"><span id="object-type">PLANET PROFILE</span><button id="close-info" class="close-btn" aria-label="Close details">×</button></div>
+      <div class="object-heading">
+        <div><div class="object-kicker" id="object-kicker">CELESTIAL BODY</div><h2 id="object-name">Earth</h2></div>
+        <div class="object-symbol" id="object-symbol">◎</div>
+      </div>
+      <p id="object-description">Our pale blue dot, and the only known world to support life.</p>
+      <div class="stat-grid">
+        <div class="stat"><span>DIAMETER</span><strong id="stat-diameter">12,742 km</strong></div>
+        <div class="stat"><span>DAY LENGTH</span><strong id="stat-day">23.9 hours</strong></div>
+        <div class="stat"><span>ORBIT / DISTANCE</span><strong id="stat-orbit">149.6 million km</strong></div>
+        <div class="stat"><span>MOONS</span><strong id="stat-moons">1</strong></div>
+      </div>
+      <div class="card-foot"><span class="status-pip"></span> DATA PROFILE <span class="card-foot-right" id="object-extra">MILKY WAY · LOCAL GROUP</span></div>
+    </aside>
+
+    <div class="scene-controls">
+      <button class="control-pill" id="reset-view"><span>⌖</span> RESET VIEW</button>
+      <button class="control-pill" id="pause-btn"><span>Ⅱ</span> PAUSE</button>
+      <button class="control-pill" id="speed-btn"><span>»</span> 1× SPEED</button>
     </div>
 
-    <!-- Right Side Info Card -->
-    <div id="info-panel" class="hidden">
-        <h2 id="planet-name">Planet Name</h2>
-        <div class="info-row"><b>Diameter:</b> <span id="planet-size">-</span></div>
-        <div class="info-row"><b>Orbit Distance:</b> <span id="planet-orbit">-</span></div>
-        <p id="planet-desc">Planet details go here...</p>
-    </div>
+    <section class="explorer">
+      <div class="explorer-head">
+        <div><div class="eyebrow">CHOOSE YOUR DESTINATION</div><h3>Cosmic explorer</h3></div>
+        <div class="explorer-count"><span id="destination-count">09</span> DESTINATIONS</div>
+      </div>
+      <div class="destination-row" id="destination-row">
+        <button class="destination active" data-target="system"><span class="destination-icon">◉</span><span><b>Solar system</b><small>Our stellar neighbourhood</small></span></button>
+        <button class="destination" data-target="sun"><span class="destination-icon sun-icon">☼</span><span><b>The Sun</b><small>Our star</small></span></button>
+        <button class="destination" data-target="earth"><span class="destination-icon earth-icon">◉</span><span><b>Earth</b><small>Our home</small></span></button>
+        <button class="destination" data-target="mars"><span class="destination-icon mars-icon">◉</span><span><b>Mars</b><small>The red planet</small></span></button>
+        <button class="destination" data-target="jupiter"><span class="destination-icon jupiter-icon">◉</span><span><b>Jupiter</b><small>Gas giant</small></span></button>
+        <button class="destination" data-target="saturn"><span class="destination-icon saturn-icon">◉</span><span><b>Saturn</b><small>Ringed world</small></span></button>
+        <button class="destination" data-target="moon"><span class="destination-icon moon-icon">◐</span><span><b>The Moon</b><small>Earth's companion</small></span></button>
+        <button class="destination" data-target="asteroids"><span class="destination-icon">✧</span><span><b>Asteroid belt</b><small>Rocky remnants</small></span></button>
+        <button class="destination" data-target="milkyway"><span class="destination-icon galaxy-icon">✺</span><span><b>Milky Way</b><small>Our galaxy</small></span></button>
+        <button class="destination" data-target="andromeda"><span class="destination-icon galaxy-icon">✺</span><span><b>Andromeda</b><small>Neighbour galaxy</small></span></button>
+        <button class="destination" data-target="triangulum"><span class="destination-icon galaxy-icon">✺</span><span><b>Triangulum</b><small>Messier 33</small></span></button>
+        <button class="destination" data-target="m87"><span class="destination-icon galaxy-icon">✺</span><span><b>Messier 87</b><small>Elliptical galaxy</small></span></button>
+        <button class="destination" data-target="multiverse"><span class="destination-icon">∞</span><span><b>Deep space</b><small>Beyond our galaxy</small></span></button>
+      </div>
+    </section>
+  </main>
 
-    <!-- Bottom Navigation Bar -->
-    <div id="planet-nav">
-        <button class="nav-btn" data-target="system">Overview</button>
-        <button class="nav-btn" data-target="sun">Sun</button>
-        <button class="nav-btn" data-target="mercury">Mercury</button>
-        <button class="nav-btn" data-target="venus">Venus</button>
-        <button class="nav-btn" data-target="earth">Earth</button>
-        <button class="nav-btn" data-target="mars">Mars</button>
-        <button class="nav-btn" data-target="jupiter">Jupiter</button>
-        <button class="nav-btn" data-target="saturn">Saturn</button>
-        <button class="nav-btn" data-target="system">Solar System</button>
-        <button class="nav-btn" data-target="moon">The Moon</button>
-        <button class="nav-btn" data-target="asteroids">Asteroid Belt</button>
-        <button class="nav-btn" data-target="milkyway">Milky Way View</button>
-        <button class="nav-btn" data-target="andromeda">Andromeda (M31)</button>
-        <button class="nav-btn" data-target="triangulum">Triangulum (M33)</button>
-        <button class="nav-btn" data-target="m87">Elliptical M87</button>
-        <button class="nav-btn" data-target="multiverse">Deep Space Multiverse View</button>
+  <div class="loading" id="loading"><div class="loader-orbit"><span></span></div><b>INITIALIZING UNIVERSE</b><small>Preparing celestial coordinates</small></div>
+  <div class="toast" id="toast"></div>
+  <div class="help-modal" id="help-modal">
+    <div class="help-box"><button class="close-btn modal-close" id="close-help">×</button><div class="eyebrow">FLIGHT MANUAL</div><h2>Navigate the cosmos.</h2>
+      <div class="help-line"><kbd>DRAG</kbd><span>Rotate your view around the scene</span></div>
+      <div class="help-line"><kbd>SCROLL</kbd><span>Zoom in and out</span></div>
+      <div class="help-line"><kbd>CLICK</kbd><span>Select a planet or celestial object</span></div>
+      <div class="help-line"><kbd>R</kbd><span>Reset the camera view</span></div>
+      <div class="help-line"><kbd>SPACE</kbd><span>Pause or resume the simulation</span></div>
     </div>
-
-    <script type="module" src="main.js"></script>
+  </div>
+  <script type="module" src="main.js"></script>
 </body>
 </html>
